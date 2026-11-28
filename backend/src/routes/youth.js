@@ -37,6 +37,7 @@ r.put('/preferences', validate(prefsSchema), h(async (req, res) => {
   ok(res);
 }));
 // Les compétences proposées par l'IA sont enregistrées comme DÉCLARÉES, à partir de la dernière analyse conservée côté serveur.
+// Les défis ne sont plus créés ici : ils sont générés par l'étape dédiée POST /ai/challenges, après confirmation.
 r.post('/skills/confirm', validate(confirmSkillsSchema), h(async (req, res) => {
   const prop = await prisma.aiProposal.findFirst({ where: { userId: req.user.id }, orderBy: { createdAt: 'desc' } });
   const wanted = (prop?.payload?.skills || []).filter((s) => req.body.names.includes(s.name));
@@ -45,10 +46,6 @@ r.post('/skills/confirm', validate(confirmSkillsSchema), h(async (req, res) => {
   for (const w of wanted) {
     const skill = skills.find((s) => s.name === w.name);
     await prisma.userSkill.upsert({ where: { userId_skillId: { userId: req.user.id, skillId: skill.id } }, update: {}, create: { userId: req.user.id, skillId: skill.id, level: Math.round(w.level), status: 'DECLARED', source: 'AI' } });
-    for (const c of (prop.payload.challenges || []).filter((c) => c.skill === w.name)) {
-      const exists = await prisma.challenge.findFirst({ where: { ownerUserId: req.user.id, skillId: skill.id, title: c.title } });
-      if (!exists) await prisma.challenge.create({ data: { title: c.title, description: c.description, criteria: c.criteria, duration: c.duration || '', skillId: skill.id, source: 'AI', status: 'PUBLISHED', ownerUserId: req.user.id } });
-    }
   }
   ok(res, await overview(req.user));
 }));
