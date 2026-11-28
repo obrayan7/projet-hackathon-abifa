@@ -1,2 +1,2 @@
-// URL de l'API. Vide = même origine que le site (le backend sert aussi le frontend). Sinon : 'https://api.votre-domaine.bj'
+// URL de l'API. Vide = même origine que le site (le backend sert aussi le frontend). Sinon : ''
 window.SKILLUP_API = '';
