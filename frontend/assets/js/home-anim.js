@@ -7,7 +7,7 @@ const ST=[['DÉCLAREZ','Chaque compétence commence par une déclaration.','Déc
 ['DÉMONTREZ','Relevez un défi pratique.','Votre livrable est évalué par critères, avec des commentaires clairs.'],
 ['VALIDEZ','Faites confirmer votre preuve.','Une revue humaine valide. Vous pouvez contester un résultat.'],
 ['DÉCROCHEZ','Recevez des missions pertinentes.','Le score est le même pour tous, seul le nombre de missions affichées change avec PRO.']];
-const BS=[['Déclaré','b-decl','#FFC83D'],['Démontré','b-demo','#5B8CFF'],['Validé','b-val','#2ED47A']];
+const BS=[['Déclaré','b-decl','#D9A94A'],['Démontré','b-demo','#5E93A0'],['Validé','b-val','#4FA484']];
 const wp=q('#words');if(wp&&!wp.dataset.s){wp.dataset.s=1;wp.innerHTML=wp.textContent.trim().split(/\s+/).map(w=>`<span class="w">${w}</span>`).join(' ')}
 const ws=qa('#words .w'),set=(el,o)=>Object.assign(el.style,o);
 function J(p){const st=q('#st'),W=st.clientWidth,H=st.clientHeight,G=H*.82,bw=Math.min(150,W*.3),bh=bw*.62,top=H*.1;
@@ -17,7 +17,7 @@ set(q('#mast'),{left:W*.08+'px',top:top+'px',width:'14px',height:G-top+'px'});
 set(q('#boom'),{left:W*.08-10+'px',top:top+'px',width:W*.74+'px',height:'12px'});
 set(q('#cab'),{left:bx-1+'px',top:top+12+'px',width:'2px',height:Math.max(0,by-bh/2-top-12)+'px',opacity:1-sg(p,.66,.74)});
 set(q('#stat'),{left:W*.2-bw/2+'px',top:G-bh+'px',width:bw+'px',height:bh+'px'});
-set(box,{width:bw+'px',height:bh+'px',opacity:F<.5?1:0,transform:`translate(${bx-bw/2}px,${by-bh/2}px) rotateZ(${Math.sin(B*Math.PI)*4}deg) rotateY(${F*90}deg)`,boxShadow:`0 0 0 3px ${BS[s][2]},0 30px 40px -20px #000`});
+set(box,{width:bw+'px',height:bh+'px',opacity:F<.5?1:0,transform:`translate(${bx-bw/2}px,${by-bh/2}px) rotateZ(${Math.sin(B*Math.PI)*4}deg) rotateY(${F*90}deg)`,boxShadow:`0 0 0 3px ${BS[s][2]},0 30px 40px -20px rgba(46,39,57,.25)`});
 if(box.dataset.s!=s){box.dataset.s=s;const b=q('#bb');b.textContent=BS[s][0];b.className='badge '+BS[s][1]}
 const cx=lp(W*.58,W*.3,D),cw=bw*.95,ch=bw*1.2;
 set(q('#card'),{width:cw+'px',opacity:F>=.5?1:0,transform:`translate(${cx-cw/2}px,${lp(H*.52,H*.46,D)-ch/2}px) rotateY(${-(1-F)*90}deg)`});
